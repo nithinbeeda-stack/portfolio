@@ -1,0 +1,2092 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Yaswanth Beeda - Java Full Stack Developer Portfolio">
+    <meta name="author" content="Yaswanth Beeda">
+    <meta name="theme-color" content="#2563eb">
+
+    <title>Yaswanth Beeda | Java Full Stack Developer</title>
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+
+    <link rel="stylesheet" href="./style.css"
+          onerror="this.onerror=null;this.href='./sheet.css';">
+
+    <style>
+
+        /* PROFILE PHOTOGRAPH */
+
+        .profile-frame {
+            overflow: hidden;
+            padding: 6px;
+        }
+
+        .profile-frame #profilePhoto {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 25%;
+            border-radius: 50%;
+            border: 4px solid white;
+            transition: transform 0.5s ease;
+        }
+
+        .profile-frame:hover #profilePhoto {
+            transform: scale(1.06);
+        }
+
+        .navbar {
+            flex-wrap: nowrap;
+        }
+
+        .project-visual {
+            position: relative;
+        }
+
+        .nav-links {
+            margin-bottom: 0;
+            padding-left: 0;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* CERTIFICATE CARD DESIGN */
+
+        .credential-date {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #64748b;
+            margin: 15px 0;
+        }
+
+        .credential-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .credential-details span {
+            padding: 6px 12px;
+            background: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #dbeafe;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .credential-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .credential-view,
+        .credential-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .credential-view {
+            border: none;
+            background: linear-gradient(135deg, #2563eb, #38bdf8);
+            color: white;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.20);
+        }
+
+        .credential-view:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.30);
+        }
+
+        .credential-download {
+            border: 1px solid #bfdbfe;
+            background: #ffffff;
+            color: #2563eb;
+        }
+
+        .credential-download:hover {
+            background: #eff6ff;
+            color: #1d4ed8;
+            transform: translateY(-3px);
+        }
+
+        .credential-id {
+            margin-top: 15px;
+            font-size: 11px;
+            color: #64748b;
+            letter-spacing: 0.3px;
+        }
+
+        /* ==========================================
+           PREMIUM CERTIFICATE PDF VIEWER
+        ========================================== */
+
+        .pdf-certificate-modal {
+            width: min(1100px, 94vw);
+            max-width: 94vw;
+            max-height: 94vh;
+            padding: 0;
+            margin: auto;
+            background: #ffffff;
+            border: 1px solid #dbeafe;
+            border-radius: 20px;
+            overflow: auto;
+            box-shadow: 0 30px 100px rgba(15, 23, 42, 0.35);
+        }
+
+        .pdf-certificate-modal[open] {
+            animation: certificateOpen 0.35s ease;
+        }
+
+        .pdf-certificate-modal::backdrop {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(10px);
+        }
+
+        .pdf-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 24px;
+            background: linear-gradient(135deg, #eff6ff, #ffffff);
+            border-bottom: 1px solid #dbeafe;
+        }
+
+        .pdf-heading {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .pdf-heading-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            flex-shrink: 0;
+            background: #dbeafe;
+            color: #2563eb;
+            border-radius: 14px;
+            font-size: 24px;
+        }
+
+        .pdf-header h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 0 6px;
+        }
+
+        .pdf-header p {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .pdf-close {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border: none;
+            border-radius: 12px;
+            background: #dbeafe;
+            color: #2563eb;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .pdf-close:hover {
+            background: #2563eb;
+            color: #ffffff;
+            transform: rotate(90deg);
+        }
+
+        #javaCertificatePDF {
+            display: block;
+            width: 100%;
+            height: 65vh;
+            border: none;
+            background: #f1f5f9;
+        }
+
+        .pdf-footer {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 20px;
+            border-top: 1px solid #dbeafe;
+        }
+
+        .pdf-viewer-note {
+            padding: 10px 20px;
+            font-size: 12px;
+            color: #64748b;
+            margin: 0;
+            text-align: center;
+        }
+
+        @keyframes certificateOpen {
+
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .pdf-header {
+                padding: 16px;
+            }
+
+            .pdf-header h3 {
+                font-size: 17px;
+            }
+
+            .pdf-header p {
+                font-size: 12px;
+            }
+
+            .pdf-heading-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+
+            #javaCertificatePDF {
+                height: 55vh;
+            }
+
+            .pdf-footer {
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .credential-actions {
+                flex-direction: column;
+            }
+
+            .credential-view,
+            .credential-download {
+                width: 100%;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .pdf-certificate-modal[open] {
+                animation: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+
+<div class="loader" id="loader" hidden>
+
+    <div class="loader-logo">
+        YB<span>.</span>
+    </div>
+
+    <div class="loader-bar"></div>
+
+    <p>Preparing your experience...</p>
+
+</div>
+
+<!-- SCROLL PROGRESS -->
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ANIMATED BACKGROUND -->
+
+<div class="background-effects" aria-hidden="true">
+
+    <div class="gradient-orb orb-one"></div>
+    <div class="gradient-orb orb-two"></div>
+    <div class="gradient-orb orb-three"></div>
+
+    <canvas id="particleCanvas"></canvas>
+
+</div>
+
+<!-- NAVIGATION BAR -->
+
+<header class="header" id="header">
+
+    <nav class="navbar container" aria-label="Main navigation">
+
+        <a href="#home" class="logo">
+            YB<span>.</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li><a href="#home" class="active">Home</a></li>
+
+            <li><a href="#about">About</a></li>
+
+            <li><a href="#skills">Expertise</a></li>
+
+            <li><a href="#projects">Projects</a></li>
+
+            <li><a href="#education">Education</a></li>
+
+            <li><a href="#certificates">Credentials</a></li>
+
+        </ul>
+
+        <div class="nav-actions">
+
+            <a href="#contact" class="nav-contact">
+
+                Let's Talk
+
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-controls="navLinks"
+                    aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<main>
+
+    <!-- =====================================
+         HERO SECTION
+    ====================================== -->
+
+    <section class="hero section" id="home">
+
+        <div class="container hero-container">
+
+            <div class="hero-content">
+
+                <div class="availability">
+
+                    <span class="status-dot"></span>
+
+                    Open to Work
+
+                </div>
+
+                <p class="hero-greeting">
+                    Hello, I'm
+                </p>
+
+                <h1>
+
+                    Yaswanth
+
+                    <br>
+
+                    <span class="gradient-text">
+                        Beeda.
+                    </span>
+
+                </h1>
+
+                <h2 class="hero-role">
+
+                    <span id="typingText">
+                        Java Full Stack Developer
+                    </span>
+
+                    <span class="typing-cursor">|</span>
+
+                </h2>
+
+                <p class="hero-description">
+
+                    A Computer Science graduate passionate about
+                    developing reliable backend systems, designing
+                    RESTful APIs, and creating intuitive web experiences.
+
+                    Driven by clean code, continuous learning,
+                    and meaningful software solutions.
+
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#projects"
+                       class="btn btn-primary magnetic">
+
+                        Explore My Work
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                    <a href="../assets/resume/resume.pdf"
+                       class="btn btn-outline magnetic"
+                       download="Yaswanth_Beeda_Resume.pdf">
+
+                        <i class="fa-solid fa-download"></i>
+
+                        Download Resume
+
+                    </a>
+
+                </div>
+
+                <div class="hero-socials">
+
+                    <a href="mailto:nithinbeeda@gmail.com"
+                       aria-label="Email">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                    </a>
+
+                    <a href="tel:+919010040444"
+                       aria-label="Phone">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                    </a>
+
+                    <span class="hero-location">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        Based in Bengaluru, India
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- PROFILE PHOTOGRAPH -->
+
+            <div class="hero-visual">
+
+                <div class="profile-scene" id="profileScene">
+
+                    <div class="profile-glow"></div>
+
+                    <div class="orbit orbit-one"></div>
+
+                    <div class="orbit orbit-two"></div>
+
+                    <div class="orbit orbit-three"></div>
+
+                    <div class="profile-frame">
+
+                        <img id="profilePhoto"
+                             class="profile-photo"
+                             src="../assets/images/profile.jpg"
+                             alt="Yaswanth Beeda - Professional Portrait"
+                             fetchpriority="high"
+                             onerror="
+                             if(!this.dataset.retry){
+                                 this.dataset.retry='1';
+                                 this.src='../assets/images/profile.jpeg';
+                             }
+                             else if(this.dataset.retry==='1'){
+                                 this.dataset.retry='2';
+                                 this.src='../assets/images/profile.png';
+                             }
+                             else if(this.dataset.retry==='2'){
+                                 this.dataset.retry='3';
+                                 this.src='../assets/images/profile.jpg.jpeg';
+                             }
+                             else{
+                                 this.onerror=null;
+                             }">
+
+                    </div>
+
+                    <div class="floating-tech tech-java">
+
+                        <i class="fa-brands fa-java"></i>
+
+                        <span>Java</span>
+
+                    </div>
+
+                    <div class="floating-tech tech-spring">
+
+                        <i class="fa-solid fa-leaf"></i>
+
+                        <span>Spring Boot</span>
+
+                    </div>
+
+                    <div class="floating-tech tech-sql">
+
+                        <i class="fa-solid fa-database"></i>
+
+                        <span>MySQL</span>
+
+                    </div>
+
+                    <div class="floating-tech tech-code">
+
+                        <i class="fa-solid fa-code"></i>
+
+                        <span>REST API</span>
+
+                    </div>
+
+                    <div class="floating-tech tech-js">
+
+                        <i class="fa-brands fa-js"></i>
+
+                        <span>JavaScript</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <a href="#about" class="scroll-indicator">
+
+            <span>Scroll to Explore</span>
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </a>
+
+    </section>
+
+    <!-- PROFESSIONAL HIGHLIGHTS -->
+
+    <section class="highlights">
+
+        <div class="container highlights-grid">
+
+            <article class="highlight-card tilt-card reveal">
+
+                <i class="fa-solid fa-brain"></i>
+
+                <h3>98.16%</h3>
+
+                <p>Project Classification Accuracy</p>
+
+            </article>
+
+            <article class="highlight-card tilt-card reveal">
+
+                <i class="fa-solid fa-code"></i>
+
+                <h3>Java</h3>
+
+                <p>Full Stack Development</p>
+
+            </article>
+
+            <article class="highlight-card tilt-card reveal">
+
+                <i class="fa-solid fa-certificate"></i>
+
+                <h3>4</h3>
+
+                <p>Professional Credentials</p>
+
+            </article>
+
+            <article class="highlight-card tilt-card reveal">
+
+                <i class="fa-solid fa-graduation-cap"></i>
+
+                <h3>2026</h3>
+
+                <p>Engineering Graduate</p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         ABOUT SECTION
+    ====================================== -->
+
+    <section class="section about-section" id="about">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <span class="section-label">
+                    01 / PROFESSIONAL PROFILE
+                </span>
+
+                <h2>
+
+                    Engineering Ideas Into
+
+                    <span class="gradient-text">
+                        Impactful Solutions.
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    A passion for technology, problem-solving,
+                    and continuous professional growth.
+
+                </p>
+
+            </div>
+
+            <div class="about-grid">
+
+                <div class="about-content reveal">
+
+                    <h3>
+
+                        Developer. Problem Solver.
+                        Lifelong Learner.
+
+                    </h3>
+
+                    <p>
+
+                        A motivated and detail-oriented Computer Science
+                        and Engineering graduate with a strong passion
+                        for Java Full Stack Development and Software
+                        Engineering. I possess a solid technical foundation
+                        in Java, Spring Boot, Spring MVC, Hibernate,
+                        JDBC, and MySQL.
+
+                    </p>
+
+                    <p>
+
+                        Familiar with developing RESTful APIs,
+                        implementing CRUD operations, integrating
+                        relational databases, and performing API
+                        testing using Postman. Committed to applying
+                        object-oriented programming principles,
+                        writing clean and maintainable code, and
+                        delivering efficient software solutions.
+
+                    </p>
+
+                    <p>
+
+                        A proactive learner with strong analytical
+                        and problem-solving abilities, eager to
+                        contribute to innovative projects, collaborate
+                        with professional development teams, and
+                        continuously enhance technical expertise
+                        in the evolving software industry.
+
+                    </p>
+
+                    <a href="#contact" class="btn btn-primary">
+
+                        Start a Conversation
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+                <div class="about-cards">
+
+                    <article class="info-card tilt-card reveal">
+
+                        <i class="fa-solid fa-laptop-code"></i>
+
+                        <h3>Full Stack Development</h3>
+
+                        <p>
+
+                            Building web applications with Java
+                            and modern frontend technologies.
+
+                        </p>
+
+                    </article>
+
+                    <article class="info-card tilt-card reveal">
+
+                        <i class="fa-solid fa-server"></i>
+
+                        <h3>Backend Engineering</h3>
+
+                        <p>
+
+                            Spring Boot, RESTful APIs,
+                            CRUD operations and business logic.
+
+                        </p>
+
+                    </article>
+
+                    <article class="info-card tilt-card reveal">
+
+                        <i class="fa-solid fa-database"></i>
+
+                        <h3>Database Management</h3>
+
+                        <p>
+
+                            Relational databases, SQL queries,
+                            database integration and optimization.
+
+                        </p>
+
+                    </article>
+
+                    <article class="info-card tilt-card reveal">
+
+                        <i class="fa-solid fa-lightbulb"></i>
+
+                        <h3>Problem Solving</h3>
+
+                        <p>
+
+                            Object-oriented programming,
+                            analytical thinking and continuous learning.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         TECHNICAL SKILLS
+    ====================================== -->
+
+    <section class="section skills-section" id="skills">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <span class="section-label">
+                    02 / TECHNICAL EXPERTISE
+                </span>
+
+                <h2>
+
+                    My Technical
+
+                    <span class="gradient-text">
+                        Toolkit.
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    Technologies, frameworks and development tools
+                    that form my software engineering foundation.
+
+                </p>
+
+            </div>
+
+            <div class="skills-grid">
+
+                <!-- PROGRAMMING -->
+
+                <article class="skill-card tilt-card reveal">
+
+                    <div class="skill-icon">
+
+                        <i class="fa-brands fa-java"></i>
+
+                    </div>
+
+                    <h3>Programming</h3>
+
+                    <div class="skill-tags">
+
+                        <span>Java</span>
+                        <span>SQL</span>
+                        <span>OOP Concepts</span>
+                        <span>Collections</span>
+                        <span>Query Optimization</span>
+
+                    </div>
+
+                </article>
+
+                <!-- BACKEND DEVELOPMENT -->
+
+                <article class="skill-card tilt-card reveal">
+
+                    <div class="skill-icon">
+
+                        <i class="fa-solid fa-server"></i>
+
+                    </div>
+
+                    <h3>Backend Development</h3>
+
+                    <div class="skill-tags">
+
+                        <span>Spring Boot</span>
+                        <span>Spring MVC</span>
+                        <span>Hibernate</span>
+                        <span>JDBC</span>
+                        <span>Servlets</span>
+
+                    </div>
+
+                </article>
+
+                <!-- DATABASE TECHNOLOGIES -->
+
+                <article class="skill-card tilt-card reveal">
+
+                    <div class="skill-icon">
+
+                        <i class="fa-solid fa-database"></i>
+
+                    </div>
+
+                    <h3>Database Technologies</h3>
+
+                    <div class="skill-tags">
+
+                        <span>MySQL</span>
+                        <span>Joins</span>
+                        <span>Views</span>
+                        <span>Stored Procedures</span>
+                        <span>ACID Properties</span>
+
+                    </div>
+
+                </article>
+
+                <!-- FRONTEND DEVELOPMENT -->
+
+                <article class="skill-card tilt-card reveal">
+
+                    <div class="skill-icon">
+
+                        <i class="fa-solid fa-display"></i>
+
+                    </div>
+
+                    <h3>Frontend Development</h3>
+
+                    <div class="skill-tags">
+
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+
+                    </div>
+
+                </article>
+
+                <!-- API DEVELOPMENT -->
+
+                <article class="skill-card tilt-card reveal">
+
+                    <div class="skill-icon">
+
+                        <i class="fa-solid fa-network-wired"></i>
+
+                    </div>
+
+                    <h3>API Development</h3>
+
+                    <div class="skill-tags">
+
+                        <span>RESTful APIs</span>
+                        <span>CRUD Operations</span>
+                        <span>Postman</span>
+                        <span>API Testing</span>
+                        <span>Database Integration</span>
+
+                    </div>
+
+                </article>
+
+                <!-- DEVELOPMENT TOOLS -->
+
+                <article class="skill-card tilt-card reveal">
+
+                    <div class="skill-icon">
+
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+
+                    </div>
+
+                    <h3>Development Tools</h3>
+
+                    <div class="skill-tags">
+
+                        <span>Eclipse</span>
+                        <span>NetBeans</span>
+                        <span>VS Code</span>
+                        <span>Maven</span>
+                        <span>MySQL Workbench</span>
+                        <span>Postman</span>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         FEATURED PROJECT
+    ====================================== -->
+
+    <section class="section projects-section" id="projects">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <span class="section-label">
+                    03 / FEATURED WORK
+                </span>
+
+                <h2>
+
+                    Turning Knowledge Into
+
+                    <span class="gradient-text">
+                        Innovation.
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    Exploring practical applications of technology
+                    through academic software development.
+
+                </p>
+
+            </div>
+
+            <article class="featured-project reveal">
+
+                <div class="project-visual tilt-card">
+
+                    <div class="project-decoration"></div>
+
+                    <span class="project-tech-label">
+
+                        <i class="fa-solid fa-microchip"></i>
+
+                        Artificial Intelligence
+
+                    </span>
+
+                    <span class="project-floating-label">
+
+                        B.Tech Project
+
+                    </span>
+
+                    <div class="project-symbol">
+
+                        <i class="fa-solid fa-brain"></i>
+
+                    </div>
+
+                    <div class="accuracy-card">
+
+                        <span>Maximum Classification Accuracy</span>
+
+                        <strong>98.16%</strong>
+
+                        <span>Human Activity Recognition</span>
+
+                    </div>
+
+                </div>
+
+                <div class="project-content">
+
+                    <span class="project-category">
+
+                        Deep Learning / Artificial Intelligence
+
+                    </span>
+
+                    <h3>
+
+                        Hybrid Multiscale Deep Learning Framework
+                        for Human Behaviour Recognition
+
+                    </h3>
+
+                    <p>
+
+                        A hybrid deep learning framework integrating
+                        Convolutional Neural Networks, Gated Recurrent
+                        Units and Bidirectional Temporal Modelling
+                        to recognize human activities.
+
+                    </p>
+
+                    <p>
+
+                        The framework captures spatial and temporal
+                        features to improve activity classification
+                        and human movement recognition.
+
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>Python</span>
+                        <span>CNN</span>
+                        <span>GRU</span>
+                        <span>3D-CNN</span>
+                        <span>Deep Learning</span>
+                        <span>Tkinter</span>
+
+                    </div>
+
+                    <button class="btn btn-primary"
+                            id="projectDetailsButton"
+                            type="button"
+                            aria-expanded="false"
+                            aria-controls="projectDetails">
+
+                        View Project Details
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                    <div class="project-details"
+                         id="projectDetails"
+                         hidden>
+
+                        <h4>Project Highlights</h4>
+
+                        <ul>
+
+                            <li>
+
+                                Developed a hybrid deep learning
+                                model integrating CNN, GRU and
+                                Bidirectional layers.
+
+                            </li>
+
+                            <li>
+
+                                Implemented multiscale 3D-CNN
+                                techniques to analyze human
+                                motion patterns.
+
+                            </li>
+
+                            <li>
+
+                                Optimized approximately 1,000
+                                training parameters.
+
+                            </li>
+
+                            <li>
+
+                                Achieved a maximum activity
+                                classification accuracy of 98.16%
+                                using the UCF HAR dataset.
+
+                            </li>
+
+                            <li>
+
+                                Developed a Python Tkinter desktop
+                                application for dataset uploading,
+                                model training and activity prediction.
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         EDUCATION SECTION
+    ====================================== -->
+
+    <section class="section education-section" id="education">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <span class="section-label">
+                    04 / ACADEMIC JOURNEY
+                </span>
+
+                <h2>
+
+                    My Educational
+
+                    <span class="gradient-text">
+                        Foundation.
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    Academic milestones that shaped my technical
+                    knowledge and professional aspirations.
+
+                </p>
+
+            </div>
+
+            <div class="timeline">
+
+                <!-- B.TECH -->
+
+                <article class="timeline-item reveal">
+
+                    <div class="timeline-icon">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                    </div>
+
+                    <div class="timeline-content tilt-card">
+
+                        <span class="timeline-date">
+
+                            2022 - 2026
+
+                        </span>
+
+                        <h3>Bachelor of Technology</h3>
+
+                        <p>Computer Science and Engineering</p>
+
+                        <p>
+
+                            Geethanjali Institute of Science
+                            and Technology, Nellore
+
+                        </p>
+
+                        <span class="grade">
+
+                            CGPA: 7.5 / 10
+
+                        </span>
+
+                    </div>
+
+                </article>
+
+                <!-- INTERMEDIATE -->
+
+                <article class="timeline-item reveal">
+
+                    <div class="timeline-icon">
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                    </div>
+
+                    <div class="timeline-content tilt-card">
+
+                        <span class="timeline-date">
+
+                            2020 - 2022
+
+                        </span>
+
+                        <h3>Intermediate - MPC</h3>
+
+                        <p>
+
+                            Sri Chaitanya Arts and Science
+                            Junior College, Allur
+
+                        </p>
+
+                        <span class="grade">
+
+                            Percentage: 52%
+
+                        </span>
+
+                    </div>
+
+                </article>
+
+                <!-- SSC -->
+
+                <article class="timeline-item reveal">
+
+                    <div class="timeline-icon">
+
+                        <i class="fa-solid fa-school"></i>
+
+                    </div>
+
+                    <div class="timeline-content tilt-card">
+
+                        <span class="timeline-date">
+
+                            2019 - 2020
+
+                        </span>
+
+                        <h3>Secondary School Certificate</h3>
+
+                        <p>ZPP High School, Iskapalli</p>
+
+                        <span class="grade">
+
+                            Percentage: 92%
+
+                        </span>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ==========================================
+         CERTIFICATIONS AND PROFESSIONAL TRAINING
+    =========================================== -->
+
+    <section class="section certificates-section"
+             id="certificates">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <span class="section-label">
+
+                    05 / PROFESSIONAL CREDENTIALS
+
+                </span>
+
+                <h2>
+
+                    Certifications &amp;
+
+                    <span class="gradient-text">
+                        Training.
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    Professional learning experiences and
+                    technical credentials supporting my
+                    software engineering journey.
+
+                </p>
+
+            </div>
+
+            <div class="certificates-grid">
+
+                <!-- =====================================
+                     CERTIFICATE 1: JAVA TRAINING
+                ====================================== -->
+
+                <article class="certificate-card tilt-card reveal">
+
+                    <div class="certificate-icon">
+
+                        <i class="fa-brands fa-java"></i>
+
+                    </div>
+
+                    <span class="certificate-type">
+
+                        Professional Certification
+
+                    </span>
+
+                    <h3>Java Training</h3>
+
+                    <p>Spoken Tutorial Project, IIT Bombay</p>
+
+                    <div class="credential-date">
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                        Issued: March 11, 2024
+
+                    </div>
+
+                    <p>
+
+                        Successfully completed Java training
+                        and passed the online examination
+                        conducted remotely from IIT Bombay.
+
+                    </p>
+
+                    <div class="credential-details">
+
+                        <span>
+
+                            <i class="fa-solid fa-award"></i>
+
+                            4 Credits
+
+                        </span>
+
+                        <span>Java Programming</span>
+
+                    </div>
+
+                    <div class="credential-actions">
+
+                        <!-- VIEW CERTIFICATE POPUP -->
+
+                        <button type="button"
+                                class="credential-view"
+                                onclick="openJavaCertificate()"
+                                aria-haspopup="dialog"
+                                aria-controls="javaCertificateViewer">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                            View Certificate
+
+                        </button>
+
+                        <!-- DOWNLOAD CERTIFICATE -->
+
+                        <a href="../assets/certificates/java.pdf"
+                           class="credential-download"
+                           download="Java_Training_IIT_Bombay.pdf">
+
+                            <i class="fa-solid fa-download"></i>
+
+                            Download
+
+                        </a>
+
+                    </div>
+
+                    <div class="credential-id">
+
+                        Credential ID: 362762153V
+
+                    </div>
+
+                </article>
+
+                <!-- CERTIFICATE 2: AI INTERNSHIP -->
+
+                <article class="certificate-card tilt-card reveal">
+
+                    <div class="certificate-icon">
+
+                        <i class="fa-solid fa-brain"></i>
+
+                    </div>
+
+                    <span class="certificate-type">
+
+                        Internship
+
+                    </span>
+
+                    <h3>Artificial Intelligence</h3>
+
+                    <p>Assistive Infotech</p>
+
+                    <button class="certificate-btn"
+                            type="button"
+                            data-certificate="artificial-intelligence">
+
+                        View Certificate
+
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                    </button>
+
+                </article>
+
+                <!-- CERTIFICATE 3: AWS CLOUD -->
+
+                <article class="certificate-card tilt-card reveal">
+
+                    <div class="certificate-icon">
+
+                        <i class="fa-brands fa-aws"></i>
+
+                    </div>
+
+                    <span class="certificate-type">
+
+                        Certification
+
+                    </span>
+
+                    <h3>AWS Cloud Computing</h3>
+
+                    <p>APSSDC</p>
+
+                    <button class="certificate-btn"
+                            type="button"
+                            data-certificate="aws-cloud">
+
+                        View Certificate
+
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                    </button>
+
+                </article>
+
+                <!-- CERTIFICATE 4: PALLE TECHNOLOGIES -->
+
+                <article class="certificate-card tilt-card reveal">
+
+                    <div class="certificate-icon">
+
+                        <i class="fa-solid fa-laptop-code"></i>
+
+                    </div>
+
+                    <span class="certificate-type">
+
+                        Professional Training
+
+                    </span>
+
+                    <h3>Java Full Stack Training</h3>
+
+                    <p>Palle Technologies</p>
+
+                    <button class="certificate-btn"
+                            type="button"
+                            data-certificate="palle-training">
+
+                        View Certificate
+
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                    </button>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         CONTACT SECTION
+    ====================================== -->
+
+    <section class="section contact-section" id="contact">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <span class="section-label">
+
+                    06 / GET IN TOUCH
+
+                </span>
+
+                <h2>
+
+                    Let's Build Something
+
+                    <span class="gradient-text">
+                        Together.
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    Open to software development opportunities,
+                    professional connections and collaborations.
+
+                </p>
+
+            </div>
+
+            <div class="contact-grid">
+
+                <div class="contact-info reveal">
+
+                    <h3>Let's Connect.</h3>
+
+                    <p>
+
+                        I am actively seeking entry-level opportunities
+                        in Java Full Stack Development and software
+                        engineering. Feel free to contact me regarding
+                        job opportunities or professional discussions.
+
+                    </p>
+
+                    <!-- EMAIL -->
+
+                    <a href="mailto:nithinbeeda@gmail.com"
+                       class="contact-card">
+
+                        <div class="contact-icon">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>Email Address</span>
+
+                            <h4>nithinbeeda@gmail.com</h4>
+
+                        </div>
+
+                    </a>
+
+                    <!-- PHONE -->
+
+                    <a href="tel:+919010040444"
+                       class="contact-card">
+
+                        <div class="contact-icon">
+
+                            <i class="fa-solid fa-phone"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>Phone Number</span>
+
+                            <h4>+91 90100 40444</h4>
+
+                        </div>
+
+                    </a>
+
+                    <!-- LOCATION -->
+
+                    <div class="contact-card">
+
+                        <div class="contact-icon">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>Current Location</span>
+
+                            <h4>Bengaluru, Karnataka, India</h4>
+
+                        </div>
+
+                    </div>
+
+                    <!-- AVAILABILITY -->
+
+                    <div class="contact-card">
+
+                        <div class="contact-icon">
+
+                            <i class="fa-solid fa-briefcase"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>Career Availability</span>
+
+                            <h4>Open to Full-Time Opportunities</h4>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CONTACT FORM -->
+
+                <form class="contact-form reveal"
+                      id="contactForm">
+
+                    <div class="form-group">
+
+                        <label for="name">Full Name</label>
+
+                        <input type="text"
+                               id="name"
+                               name="name"
+                               placeholder="Enter your full name"
+                               autocomplete="name"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               placeholder="Enter your email address"
+                               autocomplete="email"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="subject">Subject</label>
+
+                        <input type="text"
+                               id="subject"
+                               name="subject"
+                               placeholder="Job opportunity / Collaboration"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="message">Your Message</label>
+
+                        <textarea id="message"
+                                  name="message"
+                                  rows="5"
+                                  placeholder="Write your message here..."
+                                  required></textarea>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary magnetic">
+
+                        Send Message
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                    </button>
+
+                    <p class="form-note">
+
+                        This form opens your default email application.
+
+                    </p>
+
+                    <p id="formStatus"
+                       role="status"
+                       aria-live="polite"></p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- =====================================
+     FOOTER
+====================================== -->
+
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <div class="footer-brand">
+
+            <a href="#home" class="logo">
+
+                YB<span>.</span>
+
+            </a>
+
+            <p>Java Full Stack Developer</p>
+
+        </div>
+
+        <p>
+
+            &copy; <span id="currentYear">2026</span>
+
+            Yaswanth Beeda. All Rights Reserved.
+
+            <br>
+
+            Designed with passion and purpose.
+
+        </p>
+
+        <div class="footer-socials">
+
+            <a href="mailto:nithinbeeda@gmail.com"
+               aria-label="Email">
+
+                <i class="fa-solid fa-envelope"></i>
+
+            </a>
+
+            <a href="tel:+919010040444"
+               aria-label="Phone">
+
+                <i class="fa-solid fa-phone"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- =====================================
+     EXISTING CERTIFICATE PREVIEW MODAL
+====================================== -->
+
+<dialog class="certificate-modal"
+        id="certificateModal"
+        aria-labelledby="certificateTitle">
+
+    <div class="modal-content">
+
+        <button type="button"
+                class="modal-close"
+                id="modalClose"
+                aria-label="Close certificate preview">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+        <h3 id="certificateTitle">
+
+            Certificate Preview
+
+        </h3>
+
+        <img id="certificateImage"
+             alt="Certificate Preview"
+             hidden>
+
+        <p id="certificateMessage"
+           role="status"></p>
+
+    </div>
+
+</dialog>
+
+<!-- ==========================================
+     NEW JAVA CERTIFICATE PDF POPUP
+========================================== -->
+
+<dialog id="javaCertificateViewer"
+        class="pdf-certificate-modal"
+        aria-labelledby="javaCertificateTitle">
+
+    <!-- POPUP HEADER -->
+
+    <div class="pdf-header">
+
+        <div class="pdf-heading">
+
+            <div class="pdf-heading-icon">
+
+                <i class="fa-solid fa-award"></i>
+
+            </div>
+
+            <div>
+
+                <h3 id="javaCertificateTitle">
+
+                    Java Training Certificate
+
+                </h3>
+
+                <p>
+
+                    Spoken Tutorial Project, IIT Bombay
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- CLOSE BUTTON -->
+
+        <button type="button"
+                class="pdf-close"
+                onclick="closeJavaCertificate()"
+                aria-label="Close certificate">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+    <!-- ORIGINAL CERTIFICATE PDF -->
+
+    <iframe id="javaCertificatePDF"
+            title="Java Training Certificate PDF">
+
+    </iframe>
+
+<!--    <p class="pdf-viewer-note">-->
+
+<!--        If the certificate preview is unavailable,-->
+<!--        select Open Full PDF below.-->
+
+<!--    </p>-->
+
+    <!-- POPUP FOOTER -->
+
+    <div class="pdf-footer">
+
+<!--        <a href="../assets/certificates/java.pdf"-->
+<!--           target="_blank"-->
+<!--           rel="noopener noreferrer"-->
+<!--           class="credential-download">-->
+
+<!--            <i class="fa-solid fa-arrow-up-right-from-square"></i>-->
+
+<!--            Open Full PDF-->
+
+<!--        </a>-->
+
+        <a href="../assets/certificates/java.pdf"
+           download="Java_Training_IIT_Bombay.pdf"
+           class="credential-view">
+
+            <i class="fa-solid fa-download"></i>
+
+            Download Certificate
+
+        </a>
+
+    </div>
+
+</dialog>
+
+<!-- BACK TO TOP BUTTON -->
+
+<button class="back-to-top"
+        id="backToTop"
+        type="button"
+        aria-label="Back to top"
+        hidden>
+
+    <i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- CUSTOM JAVASCRIPT -->
+
+<script src="./script.js"></script>
+
+<!-- ==========================================
+     JAVA CERTIFICATE VIEWER JAVASCRIPT
+========================================== -->
+
+<script>
+
+    const javaCertificateDialog =
+        document.getElementById("javaCertificateViewer");
+
+    const javaCertificateFrame =
+        document.getElementById("javaCertificatePDF");
+
+    let previousBodyOverflow = "";
+
+    // OPEN JAVA CERTIFICATE
+
+    function openJavaCertificate() {
+
+        if (javaCertificateDialog.open) {
+            return;
+        }
+
+        previousBodyOverflow =
+            document.body.style.overflow;
+
+        javaCertificateFrame.src =
+            "../assets/certificates/java.pdf";
+
+        javaCertificateDialog.showModal();
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+    // CLOSE JAVA CERTIFICATE
+
+    function closeJavaCertificate() {
+
+        javaCertificateDialog.close();
+
+    }
+
+    // RESTORE PAGE AFTER CLOSING
+
+    javaCertificateDialog.addEventListener("close", function () {
+
+        javaCertificateFrame.src = "about:blank";
+
+        document.body.style.overflow =
+            previousBodyOverflow;
+
+    });
+
+    // CLOSE WHEN CLICKING OUTSIDE THE POPUP
+
+    javaCertificateDialog.addEventListener("click", function (event) {
+
+        if (event.target !== javaCertificateDialog) {
+            return;
+        }
+
+        const bounds =
+            javaCertificateDialog.getBoundingClientRect();
+
+        const clickedOutside =
+            event.clientX < bounds.left ||
+            event.clientX > bounds.right ||
+            event.clientY < bounds.top ||
+            event.clientY > bounds.bottom;
+
+        if (clickedOutside) {
+
+            closeJavaCertificate();
+
+        }
+
+    });
+
+</script>
+
+</body>
+
+</html>
