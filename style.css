@@ -1939,3 +1939,26 @@ body.js-ready .reveal.active {
     }
 
 }
+/* Mobile Certificate Button Fix */
+
+@media (hover: none), (pointer: coarse) {
+
+    .certificate-card {
+        transform: none !important;
+        transform-style: flat !important;
+    }
+
+    .credential-actions {
+        position: relative;
+        z-index: 10;
+    }
+
+    .credential-view,
+    .credential-download {
+        pointer-events: auto !important;
+        touch-action: manipulation;
+        transform: none !important;
+        transition: none !important;
+        min-height: 44px;
+    }
+}
